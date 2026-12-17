@@ -138,7 +138,7 @@ print(repr(items))
 EOF
 )
     [[ -z $new ]] && return 0
-    say "Thêm Nobisato vào danh sách bộ gõ ($1 $2)"
+    say "Thêm Nobi vào danh sách bộ gõ ($1 $2)"
     gsettings set "$1" "$2" "$new"
 }
 
@@ -181,20 +181,20 @@ install_files() {
     write_root "$APP" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=Nobisato – Bộ gõ tiếng Việt
-Comment=Bảng điều khiển bộ gõ Nobisato
-Keywords=Nobisato;Bamboo;UniKey;Telex;VNI;IBus;Vietnamese;
+Name=Nobi – Bộ gõ tiếng Việt
+Comment=Bảng điều khiển bộ gõ Nobi
+Keywords=Nobi;Bamboo;UniKey;Telex;VNI;IBus;Vietnamese;
 Exec=$BIN/bamboo-panel
-Icon=$SHARE/icons/nobisato.png
+Icon=$SHARE/icons/nobi.svg
 Terminal=false
 Categories=Settings;
 DESKTOP
     write_root "$AUTOSTART/bamboo-tray.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=Nobisato – Biểu tượng Việt / Anh
+Name=Nobi – Biểu tượng Việt / Anh
 Exec=$BIN/bamboo-tray
-Icon=$SHARE/icons/nobisato.png
+Icon=$SHARE/icons/nobi.svg
 X-GNOME-Autostart-Delay=5
 Terminal=false
 DESKTOP
@@ -202,7 +202,7 @@ DESKTOP
     write_root "$AUTOSTART/bamboo-login.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=Nobisato – Bật tiếng Việt khi đăng nhập
+Name=Nobi – Bật tiếng Việt khi đăng nhập
 Exec=$BIN/bamboo-login
 NotShowIn=GNOME;
 X-GNOME-Autostart-Delay=3
@@ -217,7 +217,7 @@ start_tray() {
 }
 
 uninstall() {
-    say "Gỡ Nobisato (IBus Bamboo) khỏi $PREFIX"
+    say "Gỡ Nobi (IBus Bamboo) khỏi $PREFIX"
     pkill -u "$(id -u)" -f "python3 .*bin/bamboo-tray" 2>/dev/null || true
     # Keep the engine backups, plus the engine being removed, so the next
     # ./install.sh can still print a rollback command.
@@ -269,7 +269,7 @@ enable_bamboo
 start_tray
 
 echo
-say "Xong. Mở 'Nobisato – Bộ gõ tiếng Việt' trong menu ứng dụng để chỉnh thiết lập."
+say "Xong. Mở 'Nobi – Bộ gõ tiếng Việt' trong menu ứng dụng để chỉnh thiết lập."
 [[ -z ${NEED_RELOGIN:-} ]] || say "Hãy đăng xuất rồi đăng nhập lại để IBus khởi động."
 say "Mở lại các ứng dụng đang chạy (Zed, trình duyệt...) để chúng kết nối lại với IBus."
 if [[ -n $BACKUP ]]; then

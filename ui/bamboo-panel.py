@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Settings window for Nobisato, the IBus Bamboo based input method (installed by ./install.sh)."""
+"""Settings window for Nobi, the IBus Bamboo based input method (installed by ./install.sh)."""
 import json
 import os
 import shutil
@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent if (HERE / 'bamboo-panel.css').exists() and (HERE.parent / 'icons').exists() \
     else Path('/usr/share/ibus-bamboo')
 CSS = HERE / 'bamboo-panel.css' if (HERE / 'bamboo-panel.css').exists() else ASSETS / 'bamboo-panel.css'
-LOGO = str(ASSETS / 'icons/nobisato.png')
+LOGO = str(ASSETS / 'icons/nobi.svg')
 
 # bamboo-core Flags
 F_FREE_TONE, F_STD_TONE, F_AUTOCORRECT = 1, 2, 4
@@ -237,7 +237,7 @@ class Panel(Gtk.Window):
         # Connect before any GTK entry exists: the GTK IBus module shares this
         # singleton bus and would otherwise leave it connecting asynchronously.
         self.bus = IBus.Bus()
-        super().__init__(title='Nobisato · Bộ gõ tiếng Việt')
+        super().__init__(title='Nobi · Bộ gõ tiếng Việt')
         self.set_name('bamboo')
         self.set_position(Gtk.WindowPosition.CENTER)
         self.set_default_size(900, 720)
@@ -347,7 +347,7 @@ class Panel(Gtk.Window):
         brand.get_style_context().add_class('brand')
         brand.add(Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_size(LOGO, 42, 42)))
         names = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
-        names.add(self.label('Nobisato', 'brand-name'))
+        names.add(self.label('Nobi', 'brand-name'))
         names.add(self.label('Bộ gõ tiếng Việt', 'caption'))
         brand.add(names)
         side.add(brand)
@@ -639,7 +639,7 @@ class Panel(Gtk.Window):
 
     def page_shortcuts(self):
         page = self.add_page('shortcuts', 'Phím tắt',
-                             'Phím tắt bên trong Nobisato. Bấm vào nút rồi nhấn tổ hợp phím mới; '
+                             'Phím tắt bên trong Nobi. Bấm vào nút rồi nhấn tổ hợp phím mới; '
                              'nhấn Backspace để bỏ, Esc để huỷ.')
         group = self.group(page)
         values = list(self.cfg.get('Shortcuts') or SHORTCUTS_DEFAULT)
@@ -657,7 +657,7 @@ class Panel(Gtk.Window):
         group = self.group(page, 'Khởi động')
         # On GNOME the input source is chosen in Settings → Input Sources instead.
         self.autostart = None if GNOME else self.switch(
-            group, 'Bật tiếng Việt khi đăng nhập', 'Chọn Nobisato làm bộ gõ ngay khi vào máy.',
+            group, 'Bật tiếng Việt khi đăng nhập', 'Chọn Nobi làm bộ gõ ngay khi vào máy.',
             autostart_enabled('bamboo-login.desktop'))
         self.tray = self.switch(group, 'Biểu tượng V/E trên khay hệ thống',
                                 'Bấm vào biểu tượng để mở menu: chuyển Việt/Anh, mở bảng điều khiển.'
@@ -677,7 +677,7 @@ class Panel(Gtk.Window):
         self.row(tools, 'Thiết lập IBus', 'Thêm/bớt bộ gõ, đổi giao diện danh sách gợi ý.', setup)
 
         about = self.group(page, 'Giới thiệu')
-        self.row(about, 'Nobisato ' + engine_version(),
+        self.row(about, 'Nobi ' + engine_version(),
                  'Dựa trên IBus Bamboo, gửi chữ từng ký tự một, có chế độ gõ riêng cho từng '
                  'trang web. Giấy phép GPLv3.',
                  Gtk.LinkButton.new_with_label('https://github.com/nobisato/ibus-nobisato', 'Mã nguồn'))
@@ -797,7 +797,7 @@ class Panel(Gtk.Window):
         for widget in (self.badge, self.hero_tile):
             ctx = widget.get_style_context()
             (ctx.add_class if vi else ctx.remove_class)('active')
-        self.badge.set_markup(('<span foreground="#f5b400">★</span>  ' if vi else '') +
+        self.badge.set_markup(('<span foreground="#14a99a">●</span>  ' if vi else '') +
                               GLib.markup_escape_text(state))
         self.hero_tile.set_text('V' if vi else 'E')
         self.hero_title.set_text('Đang gõ ' + state if name else state)
@@ -938,7 +938,7 @@ class Panel(Gtk.Window):
             if engine and engine.get_name().split('::')[0] == 'Bamboo':
                 self.bus.set_global_engine(US)
             if not self.bus.set_global_engine('Bamboo'):
-                raise RuntimeError('Không kích hoạt được Nobisato.')
+                raise RuntimeError('Không kích hoạt được Nobi.')
             self.cfg = cfg
             self.update_badge()
             self.set_dirty(False)

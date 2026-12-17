@@ -1,9 +1,9 @@
-Nobisato
-========
+Nobi
+====
 
-<img src="docs/nobisato-logo.png" width="96" alt="Nobisato logo">
+<img src="docs/nobi-logo.png" width="96" alt="Nobi logo">
 
-A Vietnamese input method for Linux (repo `ibus-nobisato`), based on [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) (v0.8.5) through the [irisvn/ibus-bamboo](https://github.com/irisvn/ibus-bamboo) fork, with a redesigned control panel that follows light and dark themes.
+Nobi (short for Nobisato) is a Vietnamese input method for Linux, based on [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) (v0.8.5) through the [irisvn/ibus-bamboo](https://github.com/irisvn/ibus-bamboo) fork, with a redesigned control panel that follows light and dark themes.
 
 It sends text to applications **one character at a time**. That fixes these bugs:
 
@@ -38,7 +38,7 @@ Every distro installs with one command, `./install.sh`. You get the engine, the 
 
 An **Xorg (X11)** session works best.
 
-<img src="docs/nobisato-panel.png" width="640" alt="Nobisato control panel, General page: status card, typing method, charset and switch shortcut">
+<img src="docs/nobi-panel.png" width="640" alt="Nobi control panel, General page: status card, typing method, charset and switch shortcut">
 
 ### First install
 
@@ -71,7 +71,7 @@ If IBus isn't your input method framework yet (the Linux Mint default), the scri
 
 **3. Configure it in the control panel**
 
-Open **Nobisato – Bộ gõ tiếng Việt** from the application menu or from the V/E icon's menu. The panel is in Vietnamese. On the **Chung** (General) page, set **Chế độ gõ** (input mode) to **3. ForwardKeyEvent I** (no underline), then click **Áp dụng** (Apply) or press <kbd>Ctrl</kbd>+<kbd>S</kbd>. The other pages:
+Open **Nobi – Bộ gõ tiếng Việt** from the application menu or from the V/E icon's menu. The panel is in Vietnamese. On the **Chung** (General) page, set **Chế độ gõ** (input mode) to **3. ForwardKeyEvent I** (no underline), then click **Áp dụng** (Apply) or press <kbd>Ctrl</kbd>+<kbd>S</kbd>. The other pages:
 
 - **Chính tả & dấu** (spelling & tone marks): free tone placement, new-style tone marks (hoà vs hòa), spell checking, free đ.
 - **Gõ tắt** (macros): turn macros on and edit the macro table.
