@@ -267,8 +267,9 @@ class Panel(Gtk.Window):
 
         main = Gtk.Box()
         self.add(main)
-        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE,
-                               transition_duration=140)
+        # Slide up or down towards the page picked in the vertical sidebar.
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.SLIDE_UP_DOWN,
+                               transition_duration=260)
         self.pages = []  # (name, title) in sidebar order
 
         self.page_general()

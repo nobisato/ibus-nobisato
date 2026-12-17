@@ -175,3 +175,11 @@
 
 /* star-gold touch for the language badge dot */
 #bamboo .badge.active { background: alpha(@accent, .22); }
+
+/* soft state changes instead of instant jumps */
+#bamboo button, #bamboo entry, #bamboo list.nav row, #bamboo .badge, #bamboo .hero-tile {
+  transition: background-color 180ms ease-out, background-image 180ms ease-out,
+              color 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+#bamboo switch { transition: background-color 200ms ease-out; }
+#bamboo switch slider { transition: all 200ms cubic-bezier(.25, .46, .45, .94); }
