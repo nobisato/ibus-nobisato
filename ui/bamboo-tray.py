@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""V/E tray icon for IBus Bamboo.
+"""V/E tray icon for Nobisato (IBus Bamboo).
 
 Uses XApp.StatusIcon on Cinnamon, MATE and Xfce, and an AppIndicator on GNOME
 (Ubuntu enables the AppIndicator extension by default).
@@ -53,9 +53,9 @@ def refresh(*_):
     state = 'Tiếng Việt' if vi else 'Tiếng Anh'
     if backend == 'xapp':
         icon.set_icon_name(os.path.join(ICONS, name + '.svg'))
-        icon.set_tooltip_text(f'Bamboo • {state}\nNhấp để chuyển Việt / Anh. Chuột phải để mở menu.')
+        icon.set_tooltip_text(f'Nobisato • {state}\nNhấp để chuyển Việt / Anh. Chuột phải để mở menu.')
     else:
-        icon.set_icon_full(name, 'Bamboo • ' + state)
+        icon.set_icon_full(name, 'Nobisato • ' + state)
     toggle.set_label('Chuyển sang tiếng Anh' if vi else 'Chuyển sang tiếng Việt')
     return vi
 
@@ -82,14 +82,14 @@ menu.show_all()
 
 if backend == 'xapp':
     icon = lib.StatusIcon.new()
-    icon.set_name('Bamboo')
+    icon.set_name('Nobisato')
     icon.set_secondary_menu(menu)
     icon.connect('activate', lambda _, button, timestamp: change() if button == 1 else None)
     icon.set_visible(True)
 else:
     icon = lib.Indicator.new('bamboo-tray', 'tray-v', lib.IndicatorCategory.APPLICATION_STATUS)
     icon.set_icon_theme_path(ICONS)
-    icon.set_title('Bamboo')
+    icon.set_title('Nobisato')
     icon.set_menu(menu)
     icon.set_secondary_activate_target(toggle)  # middle click toggles
     icon.set_status(lib.IndicatorStatus.ACTIVE)

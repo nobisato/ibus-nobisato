@@ -1,22 +1,22 @@
 <div align="center">
 
-<img src="icons/bamboo-panel.svg" width="88" alt="">
+<img src="docs/nobisato-logo.png" width="112" alt="Logo Nobisato">
 
-# ibus-nobisato
+# Nobisato
 
-**Bộ gõ tiếng Việt cho Linux, dựa trên IBus Bamboo. Gõ không rơi chữ trong Zed, web terminal và PowerPoint Online.**
+**Bộ gõ tiếng Việt cho Linux (repo `ibus-nobisato`), dựa trên IBus Bamboo. Gõ không rơi chữ trong Zed, web terminal và PowerPoint Online.**
 
 [English](README_EN.md) · [Cài đặt](#cài-đặt) · [Sử dụng](#sử-dụng) · [Kiểm tra an toàn](#kiểm-tra-an-toàn-mã-nguồn)
 
-<img src="docs/bamboo-panel.png" width="720" alt="Bảng điều khiển ibus-nobisato, theme tối: thanh bên có biểu tượng, thẻ trạng thái Đang gõ Tiếng Việt, kiểu gõ, bảng mã và phím chuyển">
+<img src="docs/nobisato-panel.png" width="720" alt="Bảng điều khiển Nobisato, theme tối: logo, thanh bên có biểu tượng, thẻ trạng thái Đang gõ Tiếng Việt, kiểu gõ, bảng mã và phím chuyển">
 
 </div>
 
 ## Vì sao dùng bản này
 
-ibus-nobisato giữ nguyên lõi gõ của [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) 0.8.5, sửa những lỗi khó chịu nhất khi gõ trong ứng dụng hiện đại, và thay bảng cài đặt cũ bằng một bảng điều khiển mới.
+Nobisato giữ nguyên lõi gõ của [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) 0.8.5, sửa những lỗi khó chịu nhất khi gõ trong ứng dụng hiện đại, và thay bảng cài đặt cũ bằng một bảng điều khiển mới.
 
-| | ibus-bamboo (PPA) | ibus-nobisato |
+| | ibus-bamboo (PPA) | Nobisato |
 |---|---|---|
 | Gõ trong **Zed** (X11) | Rơi chữ khi bỏ dấu: `tieengs` ra `tiếg` | Đúng: `tiếng` |
 | **Web terminal** trên Edge/Chrome (xterm.js) | `ps ãu` gõ thêm `x` ra `ps ` | Đúng: `ps aux` |
@@ -32,9 +32,10 @@ ibus-nobisato giữ nguyên lõi gõ của [BambooEngine/ibus-bamboo](https://gi
 
 - Thanh bên có biểu tượng cho từng trang: Chung, Chính tả & dấu, Gõ tắt, Ứng dụng, Phím tắt, Hệ thống.
 - Thẻ trạng thái ở trang Chung cho biết đang gõ Việt hay Anh, kiểu gõ, bảng mã, chế độ gõ, kèm nút chuyển ngay.
-- Chỉ dùng màu của theme cộng một màu nhấn xanh lá, nên đẹp ở cả theme sáng lẫn tối.
+- Mang tên và logo Nobisato. Màu nhấn tím chàm chuyển xanh dương cùng điểm vàng ngôi sao lấy từ logo, phần còn lại theo màu của theme nên đẹp ở cả theme sáng lẫn tối.
+- Trong danh sách bộ gõ của GNOME/IBus, bộ gõ hiện tên **Nobisato**. Mã engine bên trong vẫn là `Bamboo` để cấu hình cũ và phím tắt tiếp tục dùng được.
 
-<p align="center"><img src="docs/bamboo-panel-light.png" width="560" alt="Bảng điều khiển ibus-nobisato, theme sáng"></p>
+<p align="center"><img src="docs/nobisato-panel-light.png" width="560" alt="Bảng điều khiển Nobisato, theme sáng"></p>
 
 ## Kiểm tra an toàn mã nguồn
 
@@ -106,7 +107,7 @@ Nếu máy chưa dùng IBus (Linux Mint mặc định), script chọn IBus qua `
 
 **3. Thiết lập trong bảng điều khiển**
 
-Mở **Bamboo – Bộ gõ tiếng Việt** từ menu ứng dụng hoặc từ menu của biểu tượng V/E. Ở trang **Chung**, chọn **Chế độ gõ** là **3. ForwardKeyEvent I** (không gạch chân), rồi nhấn **Áp dụng** (hoặc <kbd>Ctrl</kbd>+<kbd>S</kbd>). Các trang khác:
+Mở **Nobisato – Bộ gõ tiếng Việt** từ menu ứng dụng hoặc từ menu của biểu tượng V/E. Ở trang **Chung**, chọn **Chế độ gõ** là **3. ForwardKeyEvent I** (không gạch chân), rồi nhấn **Áp dụng** (hoặc <kbd>Ctrl</kbd>+<kbd>S</kbd>). Các trang khác:
 
 - **Chính tả & dấu**: bỏ dấu tự do, đặt dấu kiểu mới (hoà/hòa), kiểm tra chính tả, gõ đ tự do.
 - **Gõ tắt**: bật/tắt và sửa trực tiếp bảng gõ tắt.

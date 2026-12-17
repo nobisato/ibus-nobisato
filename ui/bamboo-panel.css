@@ -1,7 +1,11 @@
-/* Bamboo control panel. Only theme colors plus one accent, mixed with alpha,
-   so the same rules work on light and dark themes. */
-@define-color accent #12a37f;
-@define-color accent_strong #0c8a6a;
+/* Nobisato control panel. Only theme colors plus the logo's violet/blue
+   accent and star gold, mixed with alpha, so the same rules work on light
+   and dark themes. */
+@define-color accent #6f4ef0;
+@define-color accent_strong #5a39d6;
+@define-color accent_violet #7b3fc4;
+@define-color accent_blue #3553e8;
+@define-color star #ffc83d;
 @define-color accent_fg #ffffff;
 @define-color card alpha(@theme_fg_color, .045);
 @define-color card_border alpha(@theme_fg_color, .09);
@@ -23,7 +27,7 @@
   padding: 18px 12px 14px 12px;
 }
 #bamboo .brand { padding: 2px 8px 20px 8px; }
-#bamboo .brand-name { font-size: 1.25em; font-weight: 800; letter-spacing: .2px; }
+#bamboo .brand-name { font-size: 1.3em; font-weight: 800; letter-spacing: .3px; }
 #bamboo list.nav, #bamboo list.nav row { background: transparent; }
 #bamboo list.nav row {
   border-radius: 10px; padding: 10px 12px; margin-bottom: 3px;
@@ -54,15 +58,19 @@
 /* status card on the first page */
 #bamboo .hero {
   padding: 18px 20px; border-radius: 16px;
-  background-image: linear-gradient(120deg, alpha(@accent, .20), alpha(@accent, .05));
-  border: 1px solid alpha(@accent, .30);
+  background-image: linear-gradient(115deg, alpha(@accent_violet, .26), alpha(@accent_blue, .10) 60%,
+                                    alpha(@star, .08));
+  border: 1px solid alpha(@accent, .32);
 }
 #bamboo .hero-tile {
   min-width: 52px; min-height: 52px; border-radius: 14px;
   font-size: 1.6em; font-weight: 900;
   background: alpha(@theme_fg_color, .12); color: @theme_fg_color;
 }
-#bamboo .hero-tile.active { background: @accent; color: @accent_fg; }
+#bamboo .hero-tile.active {
+  background-image: linear-gradient(135deg, @accent_violet, @accent_blue);
+  color: @accent_fg; box-shadow: 0 3px 10px alpha(@accent_blue, .35), inset 0 -2px alpha(@star, .9);
+}
 #bamboo .hero-title { font-size: 1.2em; font-weight: 800; }
 
 /* cards */
@@ -99,14 +107,17 @@
 #bamboo .linked button { background: transparent; border-color: transparent; border-radius: 9px; }
 #bamboo .linked button:hover { background: alpha(@theme_fg_color, .08); }
 #bamboo .linked button:checked {
-  background: @accent; color: @accent_fg; font-weight: 700;
+  background-image: linear-gradient(135deg, @accent_violet, @accent_blue); color: @accent_fg; font-weight: 700;
   box-shadow: 0 1px 3px alpha(black, .25);
 }
 
-#bamboo .apply { background: @accent; border-color: @accent; color: @accent_fg; font-weight: 700; }
-#bamboo .apply:hover { background: @accent_strong; }
+#bamboo .apply {
+  background-image: linear-gradient(135deg, @accent_violet, @accent_blue);
+  border-color: transparent; color: @accent_fg; font-weight: 700;
+}
+#bamboo .apply:hover { background-image: linear-gradient(135deg, shade(@accent_violet, .9), shade(@accent_blue, .9)); }
 #bamboo .apply:disabled {
-  background: alpha(@theme_fg_color, .07); border-color: transparent;
+  background-image: none; background: alpha(@theme_fg_color, .07); border-color: transparent;
   color: alpha(@theme_fg_color, .38);
 }
 
@@ -129,7 +140,7 @@
 #bamboo switch:disabled { opacity: .5; }
 
 #bamboo button.link, #bamboo button.link label, #bamboo .link:link {
-  background: transparent; color: @accent; font-weight: 600;
+  background: transparent; color: mix(@accent, @theme_fg_color, .3); font-weight: 600;
 }
 
 #bamboo treeview.table { background: transparent; }
@@ -161,3 +172,6 @@
 #bamboo button.flat:hover { background: alpha(@theme_fg_color, .08); }
 #bamboo list.nav row:focus:not(:selected) { background: transparent; }
 #bamboo list.nav row:focus:not(:selected):hover { background: alpha(@theme_fg_color, .07); }
+
+/* star-gold touch for the language badge dot */
+#bamboo .badge.active { background: alpha(@accent, .22); }
