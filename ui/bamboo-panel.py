@@ -596,7 +596,7 @@ class Panel(Gtk.Window):
         about = self.group(page, 'Giới thiệu')
         self.row(about, 'IBus Bamboo ' + engine_version(),
                  'Bản fork gửi chữ từng ký tự một, có chế độ gõ riêng cho từng trang web. Giấy phép GPLv3.',
-                 Gtk.LinkButton.new_with_label('https://github.com/irisvn/ibus-bamboo', 'Mã nguồn'))
+                 Gtk.LinkButton.new_with_label('https://github.com/nobisato/ibus-nobisato', 'Mã nguồn'))
         self.update_sensitivity()
 
     # ---------- behaviour ----------

@@ -44,7 +44,7 @@ An **Xorg (X11)** session works best.
 
 ```sh
 sudo apt install git
-git clone git@github.com:irisvn/ibus-bamboo.git ~/Dev/ibus-bamboo
+git clone https://github.com/nobisato/ibus-nobisato.git ~/Dev/ibus-nobisato
 ```
 
 **2. Install**
@@ -52,7 +52,7 @@ git clone git@github.com:irisvn/ibus-bamboo.git ~/Dev/ibus-bamboo
 Run this in a regular terminal in your desktop session, as your normal user (no `sudo`; the script asks for your password when it needs it):
 
 ```sh
-cd ~/Dev/ibus-bamboo && ./install.sh
+cd ~/Dev/ibus-nobisato && ./install.sh
 ```
 
 The script:
@@ -93,7 +93,7 @@ Optional. You only need it to use a different input mode per website (see [Per-w
 
 1. Open `edge://extensions` (Chrome: `chrome://extensions`).
 2. Turn on **Developer mode**.
-3. Click **Load unpacked** and pick `~/Dev/ibus-bamboo/extension/bamboo-tab-tag`.
+3. Click **Load unpacked** and pick `~/Dev/ibus-nobisato/extension/bamboo-tab-tag`.
 4. Pin the **Bamboo Tab Tag** icon to the toolbar to open the input mode overview.
 
 The browser warns that the extension can "read and change all your data on all websites". It needs to run on every site, but it only adds an invisible tag to the tab title and neither reads nor sends any data.
@@ -101,7 +101,7 @@ The browser warns that the extension can "read and change all your data on all w
 **2. Register the native host** (lets the overview read bamboo's config)
 
 ```sh
-~/Dev/ibus-bamboo/extension/bamboo-tab-tag/native-host/install.sh
+~/Dev/ibus-nobisato/extension/bamboo-tab-tag/native-host/install.sh
 ```
 
 No `sudo` needed. It writes manifests into `~/.config/{microsoft-edge,google-chrome,chromium}/NativeMessagingHosts/`. Remove them with `install.sh --remove`.
@@ -115,7 +115,7 @@ After updating the source (`git pull`), open `edge://extensions` and click the r
 After you change the code or pull new commits, run the installer again:
 
 ```sh
-cd ~/Dev/ibus-bamboo
+cd ~/Dev/ibus-nobisato
 git pull
 ./install.sh
 ```

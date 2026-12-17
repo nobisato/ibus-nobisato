@@ -5,6 +5,35 @@ Bộ gõ tiếng Việt cho Linux, fork từ [BambooEngine/ibus-bamboo](https://
 
 [English](README_EN.md)
 
+## ibus-nobisato: có gì hơn bản gốc
+
+Repo này lấy từ fork [irisvn/ibus-bamboo](https://github.com/irisvn/ibus-bamboo), giữ nguyên lịch sử commit và ghi công của các tác giả trước. Bản gốc ibus-bamboo 0.8.5 vẫn nằm nguyên bên dưới. Phần thêm vào gồm 17 commit:
+
+| Điểm tốt | Bản gốc (PPA) | Bản này |
+|---|---|---|
+| Gõ trong **Zed** (X11) | Rơi chữ khi bỏ dấu: `tieengs` ra `tiếg` | Đúng: `tiếng` |
+| **Web terminal** trên Edge/Chrome (xterm.js) | Mất chữ sau khi bỏ dấu | Đúng |
+| **PowerPoint Online** | Mất chữ ở chế độ 3 | Chế độ gõ riêng theo từng trang web (extension tuỳ chọn), đặt PowerPoint sang chế độ 1 |
+| Cài đặt | Bảng cài đặt cũ | Bảng điều khiển GTK tiếng Việt, chia trang ở thanh bên |
+| Biết đang gõ Việt hay Anh | Phải nhìn biểu tượng IBus | Biểu tượng **V/E** trên khay hệ thống, bấm để chuyển |
+| Cài / gỡ | Qua PPA | Một lệnh `./install.sh`, tự sao lưu engine cũ, `./install.sh --uninstall` để gỡ |
+| Kiểm thử | Unit test | Thêm test tự động cài trên Docker: Ubuntu 22.04/24.04/26.04, Linux Mint 22.1 |
+
+**Cách sửa lỗi rơi chữ:** engine gửi (commit) từng ký tự một thay vì cả chuỗi. Zed và web terminal xử lý một ký tự giống như một lần nhấn phím bình thường, nên không còn làm rơi chữ.
+
+### Kiểm tra an toàn mã nguồn (17/12/2026)
+
+Đã đọc toàn bộ phần khác so với `BambooEngine/ibus-bamboo` bản `49e03d7` (v0.8.5):
+
+- **Không có mã gửi dữ liệu ra mạng.** Không dùng socket, HTTP, curl hay wget trong engine, bảng điều khiển, khay hệ thống hay extension.
+- **Thư viện không bị sửa.** `go.mod`, `go.sum`, `vendor/`, `Makefile` và `.github/` giống hệt bản gốc. Ngoài một ảnh PNG minh hoạ, không có tệp nhị phân nào mới. Không có ký tự Unicode đảo chiều ẩn (Trojan Source).
+- **Engine (Go/C):** đọc thêm tiêu đề cửa sổ đang mở (`_NET_WM_NAME`), chỉ khi đó là Edge/Chrome/Chromium, để biết đang ở trang web nào. Tiêu đề không được lưu lại hay gửi đi đâu.
+- **Extension Edge/Chrome:** chỉ chèn ký tự ẩn (zero-width) vào tiêu đề tab để báo tên trang. Native host Python chỉ **đọc** tệp `~/.config/ibus-bamboo/ibus-bamboo.config.json`, và chỉ extension có ID cố định mới gọi được nó.
+- **`install.sh`:** dùng `sudo` để cài gói apt và chép tệp vào `/usr` và `/etc/xdg/autostart`, đúng như mô tả. Script không tải hay chạy mã từ Internet, ngoài `apt-get`.
+- `go test` pass và `./install.sh --build` build thành công trên Ubuntu 24.04.
+
+Lưu ý: engine in mã từng phím ra stderr (`log.Printf` trong `ProcessKeyEvent`). Điều này có sẵn từ bản gốc, không phải do bản fork thêm vào.
+
 Bản fork này gửi chữ cho ứng dụng **từng ký tự một**, nhờ vậy sửa được các lỗi:
 
 - **Zed** (X11): rơi chữ khi bỏ dấu, ví dụ `tieengs` ra `tiếg`.
@@ -44,7 +73,7 @@ Nên dùng phiên **Xorg (X11)**.
 
 ```sh
 sudo apt install git
-git clone git@github.com:irisvn/ibus-bamboo.git ~/Dev/ibus-bamboo
+git clone https://github.com/nobisato/ibus-nobisato.git ~/Dev/ibus-nobisato
 ```
 
 **2. Cài đặt**
@@ -52,7 +81,7 @@ git clone git@github.com:irisvn/ibus-bamboo.git ~/Dev/ibus-bamboo
 Chạy trong một terminal thông thường của phiên desktop, bằng tài khoản thường (không thêm `sudo`, script sẽ tự hỏi mật khẩu khi cần):
 
 ```sh
-cd ~/Dev/ibus-bamboo && ./install.sh
+cd ~/Dev/ibus-nobisato && ./install.sh
 ```
 
 Script lần lượt:
@@ -93,7 +122,7 @@ Không bắt buộc. Chỉ cần extension này nếu muốn đặt chế độ 
 
 1. Mở `edge://extensions` (Chrome: `chrome://extensions`).
 2. Bật **Developer mode**.
-3. Bấm **Load unpacked**, chọn thư mục `~/Dev/ibus-bamboo/extension/bamboo-tab-tag`.
+3. Bấm **Load unpacked**, chọn thư mục `~/Dev/ibus-nobisato/extension/bamboo-tab-tag`.
 4. Ghim biểu tượng **Bamboo Tab Tag** lên thanh công cụ để tiện mở bảng xem chế độ gõ.
 
 Trình duyệt sẽ báo extension có quyền "đọc và thay đổi dữ liệu trên mọi trang web". Extension cần quyền này để chạy trên mọi trang, nhưng nó chỉ thêm một tag ẩn vào tiêu đề tab, không đọc hay gửi dữ liệu nào đi.
@@ -101,7 +130,7 @@ Trình duyệt sẽ báo extension có quyền "đọc và thay đổi dữ li�
 **2. Đăng ký native host** (để bảng xem chế độ gõ đọc được cấu hình bamboo)
 
 ```sh
-~/Dev/ibus-bamboo/extension/bamboo-tab-tag/native-host/install.sh
+~/Dev/ibus-nobisato/extension/bamboo-tab-tag/native-host/install.sh
 ```
 
 Lệnh này không cần `sudo`. Nó tạo file khai báo trong `~/.config/{microsoft-edge,google-chrome,chromium}/NativeMessagingHosts/`. Gỡ bằng `install.sh --remove`.
@@ -115,7 +144,7 @@ Khi cập nhật mã nguồn (`git pull`), vào `edge://extensions` và bấm n�
 Sau khi sửa code hoặc kéo bản mới về, chạy lại lệnh cài đặt:
 
 ```sh
-cd ~/Dev/ibus-bamboo
+cd ~/Dev/ibus-nobisato
 git pull
 ./install.sh
 ```
