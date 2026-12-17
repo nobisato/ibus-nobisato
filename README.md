@@ -1,48 +1,58 @@
-IBus Bamboo (bản fork)
-======================
+<div align="center">
 
-Bộ gõ tiếng Việt cho Linux, fork từ [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) (v0.8.5).
+<img src="icons/bamboo-panel.svg" width="88" alt="">
 
-[English](README_EN.md)
+# ibus-nobisato
 
-## ibus-nobisato: có gì hơn bản gốc
+**Bộ gõ tiếng Việt cho Linux, dựa trên IBus Bamboo. Gõ không rơi chữ trong Zed, web terminal và PowerPoint Online.**
 
-Repo này lấy từ fork [irisvn/ibus-bamboo](https://github.com/irisvn/ibus-bamboo), giữ nguyên lịch sử commit và ghi công của các tác giả trước. Bản gốc ibus-bamboo 0.8.5 vẫn nằm nguyên bên dưới. Phần thêm vào gồm 17 commit:
+[English](README_EN.md) · [Cài đặt](#cài-đặt) · [Sử dụng](#sử-dụng) · [Kiểm tra an toàn](#kiểm-tra-an-toàn-mã-nguồn)
 
-| Điểm tốt | Bản gốc (PPA) | Bản này |
+<img src="docs/bamboo-panel.png" width="720" alt="Bảng điều khiển ibus-nobisato, theme tối: thanh bên có biểu tượng, thẻ trạng thái Đang gõ Tiếng Việt, kiểu gõ, bảng mã và phím chuyển">
+
+</div>
+
+## Vì sao dùng bản này
+
+ibus-nobisato giữ nguyên lõi gõ của [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) 0.8.5, sửa những lỗi khó chịu nhất khi gõ trong ứng dụng hiện đại, và thay bảng cài đặt cũ bằng một bảng điều khiển mới.
+
+| | ibus-bamboo (PPA) | ibus-nobisato |
 |---|---|---|
 | Gõ trong **Zed** (X11) | Rơi chữ khi bỏ dấu: `tieengs` ra `tiếg` | Đúng: `tiếng` |
-| **Web terminal** trên Edge/Chrome (xterm.js) | Mất chữ sau khi bỏ dấu | Đúng |
-| **PowerPoint Online** | Mất chữ ở chế độ 3 | Chế độ gõ riêng theo từng trang web (extension tuỳ chọn), đặt PowerPoint sang chế độ 1 |
-| Cài đặt | Bảng cài đặt cũ | Bảng điều khiển GTK tiếng Việt, chia trang ở thanh bên |
-| Biết đang gõ Việt hay Anh | Phải nhìn biểu tượng IBus | Biểu tượng **V/E** trên khay hệ thống, bấm để chuyển |
-| Cài / gỡ | Qua PPA | Một lệnh `./install.sh`, tự sao lưu engine cũ, `./install.sh --uninstall` để gỡ |
-| Kiểm thử | Unit test | Thêm test tự động cài trên Docker: Ubuntu 22.04/24.04/26.04, Linux Mint 22.1 |
+| **Web terminal** trên Edge/Chrome (xterm.js) | `ps ãu` gõ thêm `x` ra `ps ` | Đúng: `ps aux` |
+| **PowerPoint / Word / Excel Online** | Mất chữ ở chế độ 3: `Giải pháp đề xuất` ra `Giai pháp đe xúâ` | Đặt chế độ gõ riêng cho từng trang web |
+| Bảng điều khiển | Cửa sổ cài đặt cũ | Giao diện hiện đại, tiếng Việt, theo theme sáng/tối |
+| Biết đang gõ Việt hay Anh | Nhìn biểu tượng IBus | Thẻ trạng thái trong bảng điều khiển và biểu tượng **V/E** trên khay, bấm để chuyển |
+| Cài / gỡ / quay lại bản cũ | Qua PPA | Một lệnh `./install.sh`, tự sao lưu engine cũ, in sẵn lệnh rollback |
+| Kiểm thử | Unit test | Thêm test cài đặt tự động trên Ubuntu 22.04/24.04/26.04 và Linux Mint 22.1 (Docker) |
 
-**Cách sửa lỗi rơi chữ:** engine gửi (commit) từng ký tự một thay vì cả chuỗi. Zed và web terminal xử lý một ký tự giống như một lần nhấn phím bình thường, nên không còn làm rơi chữ.
+**Cách sửa lỗi rơi chữ:** engine gửi (commit) từng ký tự một thay vì cả chuỗi. Zed và web terminal nhận một ký tự giống như một lần nhấn phím, nên không làm rơi chữ nữa.
 
-### Kiểm tra an toàn mã nguồn (17/12/2026)
+### Bảng điều khiển mới
 
-Đã đọc toàn bộ phần khác so với `BambooEngine/ibus-bamboo` bản `49e03d7` (v0.8.5):
+- Thanh bên có biểu tượng cho từng trang: Chung, Chính tả & dấu, Gõ tắt, Ứng dụng, Phím tắt, Hệ thống.
+- Thẻ trạng thái ở trang Chung cho biết đang gõ Việt hay Anh, kiểu gõ, bảng mã, chế độ gõ, kèm nút chuyển ngay.
+- Chỉ dùng màu của theme cộng một màu nhấn xanh lá, nên đẹp ở cả theme sáng lẫn tối.
+
+<p align="center"><img src="docs/bamboo-panel-light.png" width="560" alt="Bảng điều khiển ibus-nobisato, theme sáng"></p>
+
+## Kiểm tra an toàn mã nguồn
+
+Repo lấy từ fork [irisvn/ibus-bamboo](https://github.com/irisvn/ibus-bamboo), giữ nguyên lịch sử commit và ghi công tác giả. Ngày 17/12/2026 đã đọc toàn bộ phần khác so với `BambooEngine/ibus-bamboo` bản `49e03d7` (v0.8.5):
 
 - **Không có mã gửi dữ liệu ra mạng.** Không dùng socket, HTTP, curl hay wget trong engine, bảng điều khiển, khay hệ thống hay extension.
-- **Thư viện không bị sửa.** `go.mod`, `go.sum`, `vendor/`, `Makefile` và `.github/` giống hệt bản gốc. Ngoài một ảnh PNG minh hoạ, không có tệp nhị phân nào mới. Không có ký tự Unicode đảo chiều ẩn (Trojan Source).
-- **Engine (Go/C):** đọc thêm tiêu đề cửa sổ đang mở (`_NET_WM_NAME`), chỉ khi đó là Edge/Chrome/Chromium, để biết đang ở trang web nào. Tiêu đề không được lưu lại hay gửi đi đâu.
-- **Extension Edge/Chrome:** chỉ chèn ký tự ẩn (zero-width) vào tiêu đề tab để báo tên trang. Native host Python chỉ **đọc** tệp `~/.config/ibus-bamboo/ibus-bamboo.config.json`, và chỉ extension có ID cố định mới gọi được nó.
-- **`install.sh`:** dùng `sudo` để cài gói apt và chép tệp vào `/usr` và `/etc/xdg/autostart`, đúng như mô tả. Script không tải hay chạy mã từ Internet, ngoài `apt-get`.
-- `go test` pass và `./install.sh --build` build thành công trên Ubuntu 24.04.
+- **Thư viện không bị sửa.** `go.mod`, `go.sum`, `vendor/` và `Makefile` giống hệt bản gốc. Không có tệp nhị phân lạ, không có ký tự Unicode đảo chiều ẩn (Trojan Source).
+- **Engine** đọc thêm tiêu đề cửa sổ đang mở (`_NET_WM_NAME`), chỉ với Edge/Chrome/Chromium, để biết đang ở trang web nào. Tiêu đề không được lưu hay gửi đi đâu.
+- **Extension Edge/Chrome** chỉ chèn ký tự ẩn (zero-width) vào tiêu đề tab. Native host Python chỉ **đọc** `~/.config/ibus-bamboo/ibus-bamboo.config.json`, và chỉ extension có ID cố định mới gọi được.
+- **`install.sh`** dùng `sudo` để cài gói apt và chép tệp vào `/usr` và `/etc/xdg/autostart`. Script không tải hay chạy mã từ Internet ngoài `apt-get`.
+- `go test` pass, `./install.sh --build` build thành công trên Ubuntu 24.04.
 
-Lưu ý: engine in mã từng phím ra stderr (`log.Printf` trong `ProcessKeyEvent`). Điều này có sẵn từ bản gốc, không phải do bản fork thêm vào.
-
-Bản fork này gửi chữ cho ứng dụng **từng ký tự một**, nhờ vậy sửa được các lỗi:
-
-- **Zed** (X11): rơi chữ khi bỏ dấu, ví dụ `tieengs` ra `tiếg`.
-- **Web terminal trên Edge/Chrome**: mất chữ sau khi bỏ dấu, ví dụ `ps ãu` gõ thêm `x` thì ra `ps `.
-
-Ngoài ra, bản fork cho phép **đặt chế độ gõ riêng cho từng trang web** trong Edge/Chrome (cần cài thêm extension). Nhờ vậy sửa được lỗi **PowerPoint Online** mất chữ ở chế độ 3, ví dụ `Giải pháp đề xuất` ra `Giai pháp đe xúâ`: đặt riêng PowerPoint sang chế độ 1, các trang khác vẫn giữ chế độ 3.
+Lưu ý: engine in mã từng phím ra stderr (`log.Printf` trong `ProcessKeyEvent`). Điều này có sẵn từ bản gốc.
 
 ## Mục lục
 
+- [Vì sao dùng bản này](#vì-sao-dùng-bản-này)
+- [Kiểm tra an toàn mã nguồn](#kiểm-tra-an-toàn-mã-nguồn)
 - [Cài đặt](#cài-đặt)
   - [Cài lần đầu](#cài-lần-đầu)
   - [Cài extension cho Edge/Chrome](#cài-extension-cho-edgechrome)
@@ -64,8 +74,6 @@ Mọi distro đều cài bằng một lệnh, `./install.sh`. Bản cài gồm e
 | Ubuntu GNOME | AppIndicator (Ubuntu bật sẵn): bấm vào để mở menu | Ubuntu 22.04 (máy thật, X11), Ubuntu 22.04, 24.04, 26.04 (Docker) |
 
 Nên dùng phiên **Xorg (X11)**.
-
-<img src="docs/bamboo-panel.png" width="640" alt="Bảng điều khiển Bamboo, trang Chung: kiểu gõ, bảng mã, phím chuyển và chế độ gõ mặc định">
 
 ### Cài lần đầu
 
@@ -241,4 +249,4 @@ Các trang nội bộ của trình duyệt (`edge://`, trình xem PDF, cửa hà
 
 ## Giấy phép
 
-GNU General Public License v3.0, giống dự án gốc.
+GNU General Public License v3.0, giống dự án gốc. Ghi công: [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) (lõi gõ) và [irisvn/ibus-bamboo](https://github.com/irisvn/ibus-bamboo) (gửi từng ký tự, chế độ theo trang web, bảng điều khiển GTK, cài đặt một lệnh).

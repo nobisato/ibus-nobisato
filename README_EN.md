@@ -1,14 +1,14 @@
-IBus Bamboo (fork)
-==================
+ibus-nobisato
+=============
 
-A Vietnamese input method for Linux. This is a fork of [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) (v0.8.5).
+A Vietnamese input method for Linux, based on [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) (v0.8.5) through the [irisvn/ibus-bamboo](https://github.com/irisvn/ibus-bamboo) fork, with a redesigned control panel that follows light and dark themes.
 
-This fork sends text to applications **one character at a time**. That fixes these bugs:
+It sends text to applications **one character at a time**. That fixes these bugs:
 
 - **Zed** (X11): letters go missing after a tone mark, e.g. `tieengs` becomes `tiếg`.
 - **Web terminals in Edge/Chrome**: text disappears after a tone mark, e.g. `ps ãu` followed by `x` becomes `ps `.
 
-The fork can also **use a different input mode for each website** in Edge/Chrome (with an extension). That fixes **PowerPoint Online** losing text in mode 3, e.g. `Giải pháp đề xuất` becoming `Giai pháp đe xúâ`: PowerPoint gets mode 1 while other sites keep mode 3.
+It can also **use a different input mode for each website** in Edge/Chrome (with an extension). That fixes **PowerPoint Online** losing text in mode 3, e.g. `Giải pháp đề xuất` becoming `Giai pháp đe xúâ`: PowerPoint gets mode 1 while other sites keep mode 3.
 
 [Tiếng Việt](README.md)
 
@@ -36,7 +36,7 @@ Every distro installs with one command, `./install.sh`. You get the engine, the 
 
 An **Xorg (X11)** session works best.
 
-<img src="docs/bamboo-panel.png" width="640" alt="Bamboo control panel, General page: typing method, charset, switch shortcut and default input mode">
+<img src="docs/bamboo-panel.png" width="640" alt="ibus-nobisato control panel, General page: status card, typing method, charset and switch shortcut">
 
 ### First install
 

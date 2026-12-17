@@ -61,6 +61,15 @@ MODES = {
     7: ('Loại trừ', 'Không gõ tiếng Việt trong ứng dụng này.'),
 }
 HOTKEYS = [('<Control>space', 'Ctrl + Space'), ('<Alt>z', 'Alt + Z'), ('<Super>space', 'Super + Space')]
+# Sidebar icons per page: first name the theme has wins.
+PAGE_ICONS = {
+    'general': ['input-keyboard-symbolic'],
+    'spelling': ['tools-check-spelling-symbolic', 'accessories-dictionary-symbolic', 'edit-find-symbolic'],
+    'macros': ['document-edit-symbolic', 'accessories-text-editor-symbolic'],
+    'apps': ['view-app-grid-symbolic', 'view-grid-symbolic', 'applications-system-symbolic'],
+    'shortcuts': ['preferences-desktop-keyboard-shortcuts-symbolic', 'input-keyboard-symbolic'],
+    'system': ['emblem-system-symbolic', 'preferences-system-symbolic'],
+}
 
 
 def spawn(*args):
@@ -231,7 +240,7 @@ class Panel(Gtk.Window):
         super().__init__(title='Bamboo · Bộ gõ tiếng Việt')
         self.set_name('bamboo')
         self.set_position(Gtk.WindowPosition.CENTER)
-        self.set_default_size(820, 690)
+        self.set_default_size(900, 720)
         self.set_icon_from_file(LOGO)
         css = Gtk.CssProvider()
         css.load_from_path(str(CSS))
@@ -248,25 +257,19 @@ class Panel(Gtk.Window):
         self.loading = True
         self.dirty = False
 
+        self.version = engine_version()
         header = Gtk.HeaderBar(show_close_button=True)
-        header.set_title('Bamboo')
-        header.set_subtitle('Bộ gõ tiếng Việt · phiên bản ' + engine_version())
-        header.pack_start(Gtk.Image.new_from_pixbuf(
-            GdkPixbuf.Pixbuf.new_from_file_at_size(LOGO, 28, 28)))
+        header.get_style_context().add_class('titlebar-flat')
+        header.set_title('Bảng điều khiển')
         self.badge = self.label('', 'badge')
         header.pack_end(self.badge)
         self.set_titlebar(header)
 
-        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.add(outer)
         main = Gtk.Box()
-        outer.pack_start(main, True, True, 0)
+        self.add(main)
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE,
-                               transition_duration=120)
-        sidebar = Gtk.StackSidebar(stack=self.stack)
-        sidebar.set_size_request(190, -1)
-        main.pack_start(sidebar, False, False, 0)
-        main.pack_start(self.stack, True, True, 0)
+                               transition_duration=140)
+        self.pages = []  # (name, title) in sidebar order
 
         self.page_general()
         self.page_spelling()
@@ -275,10 +278,15 @@ class Panel(Gtk.Window):
         self.page_shortcuts()
         self.page_system()
 
-        outer.add(Gtk.Separator())
+        main.pack_start(self.build_sidebar(), False, False, 0)
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        content.get_style_context().add_class('content')
+        content.pack_start(self.stack, True, True, 0)
+        main.pack_start(content, True, True, 0)
+
         footer = Gtk.Box(spacing=8)
         footer.get_style_context().add_class('footer')
-        outer.add(footer)
+        content.add(footer)
         reset = Gtk.Button(label='Khôi phục mặc định')
         reset.set_relief(Gtk.ReliefStyle.NONE)
         reset.connect('clicked', self.defaults)
@@ -323,7 +331,77 @@ class Panel(Gtk.Window):
             box.add(self.label(intro, 'caption', wrap=True))
         scroll.add(box)
         self.stack.add_titled(scroll, name, title)
+        self.pages.append((name, title))
         return box
+
+    def build_sidebar(self):
+        side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        side.get_style_context().add_class('sidebar')
+        side.set_size_request(220, -1)
+
+        brand = Gtk.Box(spacing=12)
+        brand.get_style_context().add_class('brand')
+        brand.add(Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_size(LOGO, 40, 40)))
+        names = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
+        names.add(self.label('Bamboo', 'brand-name'))
+        names.add(self.label('Bộ gõ tiếng Việt', 'caption'))
+        brand.add(names)
+        side.add(brand)
+
+        nav = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
+        nav.get_style_context().add_class('nav')
+        for name, title in self.pages:
+            row = Gtk.ListBoxRow()
+            row.page = name
+            box = Gtk.Box(spacing=12)
+            icon = Gtk.Image.new_from_gicon(Gio.ThemedIcon.new_from_names(PAGE_ICONS.get(name, [])),
+                                            Gtk.IconSize.MENU)
+            box.add(icon)
+            box.add(self.label(title))
+            row.add(box)
+            nav.add(row)
+        nav.connect('row-selected', lambda _, row: row and self.stack.set_visible_child_name(row.page))
+        self.stack.connect('notify::visible-child-name', self.sync_nav)
+        nav.select_row(nav.get_row_at_index(0))
+        self.nav = nav
+        side.pack_start(nav, True, True, 0)
+
+        side.pack_end(self.label('Phiên bản ' + self.version, 'version'), False, False, 0)
+        return side
+
+    def sync_nav(self, *_):
+        current = self.stack.get_visible_child_name()
+        for row in self.nav.get_children():
+            if row.page == current and not row.is_selected():
+                self.nav.select_row(row)
+
+    def hero(self, page):
+        """Status card: which language is active, with a one-click switch."""
+        card = Gtk.Box(spacing=18)
+        card.get_style_context().add_class('hero')
+        self.hero_tile = self.label('V', 'hero-tile')
+        self.hero_tile.set_xalign(0.5)
+        self.hero_tile.set_valign(Gtk.Align.CENTER)
+        card.add(self.hero_tile)
+        text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER)
+        self.hero_title = self.label('', 'hero-title')
+        self.hero_sub = self.label('', 'caption')
+        text.add(self.hero_title)
+        text.add(self.hero_sub)
+        card.pack_start(text, True, True, 0)
+        self.hero_button = Gtk.Button()
+        self.hero_button.get_style_context().add_class('pill')
+        self.hero_button.set_valign(Gtk.Align.CENTER)
+        self.hero_button.connect('clicked', self.toggle_language)
+        card.pack_end(self.hero_button, False, False, 0)
+        page.add(card)
+
+    def toggle_language(self, *_):
+        if self.bus.is_connected():
+            engine = self.bus.get_global_engine()
+            vi = engine is not None and engine.get_name().split('::')[0] == 'Bamboo'
+            self.bus.set_global_engine(US if vi else 'Bamboo')
+            self.update_badge()
 
     def group(self, parent, title=None):
         if title:
@@ -370,6 +448,7 @@ class Panel(Gtk.Window):
     def page_general(self):
         page = self.add_page('general', 'Chung', None)
         cfg = self.cfg
+        self.hero(page)
         typing = self.group(page, 'Kiểu gõ')
         methods = sorted(cfg['InputMethodDefinitions'], key=lambda s: (s not in ('Telex', 'VNI'), s))
         self.method = self.combo([(m, m) for m in methods], cfg['InputMethod'])
@@ -595,7 +674,8 @@ class Panel(Gtk.Window):
 
         about = self.group(page, 'Giới thiệu')
         self.row(about, 'IBus Bamboo ' + engine_version(),
-                 'Bản fork gửi chữ từng ký tự một, có chế độ gõ riêng cho từng trang web. Giấy phép GPLv3.',
+                 'ibus-nobisato: dựa trên IBus Bamboo, gửi chữ từng ký tự một, có chế độ gõ riêng cho từng '
+                 'trang web. Giấy phép GPLv3.',
                  Gtk.LinkButton.new_with_label('https://github.com/nobisato/ibus-nobisato', 'Mã nguồn'))
         self.update_sensitivity()
 
@@ -708,13 +788,19 @@ class Panel(Gtk.Window):
     def update_badge(self, *_):
         engine = self.bus.get_global_engine() if self.bus.is_connected() else None
         name = engine.get_name() if engine else ''
-        ctx = self.badge.get_style_context()
-        if name.split('::')[0] == 'Bamboo':
-            self.badge.set_text('●  Tiếng Việt')
-            ctx.add_class('active')
-        else:
-            ctx.remove_class('active')
-            self.badge.set_text('Tiếng Anh' if name == US else name or 'Chưa kết nối IBus')
+        vi = name.split('::')[0] == 'Bamboo'
+        state = 'Tiếng Việt' if vi else 'Tiếng Anh' if name == US else name or 'Chưa kết nối IBus'
+        for widget in (self.badge, self.hero_tile):
+            ctx = widget.get_style_context()
+            (ctx.add_class if vi else ctx.remove_class)('active')
+        self.badge.set_text(('●  ' if vi else '') + state)
+        self.hero_tile.set_text('V' if vi else 'E')
+        self.hero_title.set_text('Đang gõ ' + state if name else state)
+        cfg = self.cfg
+        self.hero_sub.set_text(f"{cfg['InputMethod']} · {cfg['OutputCharset']} · "
+                               f"chế độ {cfg['DefaultInputMode']}")
+        self.hero_button.set_label('Chuyển sang tiếng Anh' if vi else 'Bật tiếng Việt')
+        self.hero_button.set_sensitive(self.bus.is_connected())
 
     def on_key(self, _, event):
         focus = self.get_focus()
@@ -848,6 +934,8 @@ class Panel(Gtk.Window):
                 self.bus.set_global_engine(US)
             if not self.bus.set_global_engine('Bamboo'):
                 raise RuntimeError('Không kích hoạt được Bamboo.')
+            self.cfg = cfg
+            self.update_badge()
             self.set_dirty(False)
             self.status.set_text('Đã lưu  •  ' + cfg['InputMethod'] + '  •  ' + cfg['OutputCharset'] +
                                  '  •  chế độ ' + str(cfg['DefaultInputMode']))
