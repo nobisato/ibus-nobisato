@@ -27,3 +27,6 @@ macro-editor
 
 # Distro test results
 tests/distro/out/
+
+# Python bytecode
+__pycache__/
