@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobi bộ gõ tiếng Việt</title>
+<meta name="claude:search" content="Trang giới thiệu Nobi, bộ gõ tiếng Việt cho Linux dựa trên IBus Bamboo. Có ô gõ thử Telex chạy ngay trên trang với bàn phím minh hoạ, danh sách tính năng, lệnh cài đặt kèm nút chép, bảng chế độ gõ, các distro đã thử và phần hỏi đáp. Giao diện xanh ngọc phẳng, giống trang tải phần mềm như UniKey hay Ngó Sen.">
+<meta name="description" content="Nobi: bộ gõ tiếng Việt cho Linux, dựa trên IBus Bamboo. Gõ không rơi chữ trong Zed, web terminal và PowerPoint Online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='64' fill='%2314b8a6'/%3E%3Cpath d='M84 84v120M84 136q0-46 44-46t44 46v68' fill='none' stroke='%23fff' stroke-width='32' stroke-linecap='round'/%3E%3Cpath d='M100 56l28-22 28 22' fill='none' stroke='%23ff7a59' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='128' cy='228' r='13' fill='%23ffc53d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1716);--soft:light-dark(#effaf8,#132422);--ink:light-dark(#10211f,#e7f3f1);
+  --muted:light-dark(#4d6461,#9db5b1);--line:light-dark(#d6ebe7,#24403c);--card:light-dark(#ffffff,#162a27);
+  --teal:#14a99a;--teal-d:light-dark(#0c7d72,#5fd6c8);--hero:light-dark(#14a99a,#0b3f39);
+  --coral:#ff7a59;--sun:#ffc53d;--sky:#38bdf8;--key:light-dark(#f6fbfa,#1b3330);--keyb:light-dark(#cfe4e0,#2b4a46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal-d)}
+h1,h2,h3{line-height:1.12;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin-inline:auto}
+.lead{color:var(--muted);font-size:17px;max-width:62ch;margin-top:12px}
+code,kbd,pre{font-family:"JetBrains Mono",ui-monospace,"DejaVu Sans Mono",monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+nav .brand svg{width:34px;height:34px}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav .links a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;white-space:nowrap;opacity:.92}
+nav .links a:hover{background:rgba(255,255,255,.14);opacity:1}
+nav .links a.gh{background:rgba(255,255,255,.16)}
+
+/* hero */
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden;padding-top:clamp(28px,4vw,56px)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:520px;height:520px;right:-160px;top:-220px;background:var(--sky);opacity:.28}
+.hero::after{width:420px;height:420px;left:-180px;bottom:-240px;background:#0a7f73;opacity:.55}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,58px);font-weight:800;letter-spacing:-.02em}
+.hero .sub{font-size:18px;margin-top:16px;max-width:46ch;opacity:.95}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:14px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.main{background:#fff;color:#0b5f56}
+.btn.main:hover{background:#eafffb}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.24)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;opacity:.92}
+.facts span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:8px;vertical-align:1px}
+
+/* typing playground: the hero picture */
+.device{background:var(--card);color:var(--ink);border-radius:24px;box-shadow:0 30px 60px -20px rgba(4,40,36,.55),0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff6b5d;display:inline-block}
+.bar i:nth-child(2){background:var(--sun)}.bar i:nth-child(3){background:#2fcf7a}
+.bar b{margin-left:6px;font-weight:600;color:var(--ink)}
+.toggle{margin-left:auto;display:flex;align-items:center;gap:8px;border:0;background:var(--teal);color:#fff;font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;min-height:36px}
+.toggle em{font-style:normal;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--teal);display:grid;place-items:center;font-weight:800}
+.toggle.off{background:#64748b}.toggle.off em{color:#64748b}
+.pad-wrap{padding:18px 18px 8px}
+#pad{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font:500 22px/1.45 "Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+#pad:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 22%,transparent)}
+.raw{display:flex;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--muted);min-height:30px}
+.raw .keys{flex:1;display:flex;justify-content:flex-end;gap:6px;overflow:hidden}
+.raw kbd{flex:none;background:var(--key);border:1px solid var(--keyb);border-bottom-width:2px;border-radius:7px;padding:1px 7px;font-size:13px;color:var(--ink)}
+.raw .clear{flex:none;border:0;background:none;color:var(--teal-d);font:inherit;font-weight:600;cursor:pointer;min-height:36px;padding:0 6px}
+.kb{padding:6px 14px 18px;display:grid;gap:6px}
+.row{display:flex;justify-content:center;gap:6px}
+.row:nth-child(2){padding-left:3%}.row:nth-child(3){padding-left:7%}
+.k{flex:1;max-width:52px;aspect-ratio:1/1.02;border-radius:10px;background:var(--key);border:1px solid var(--keyb);border-bottom-width:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:15px;text-transform:uppercase;transition:transform .08s,background .15s}
+.k small{font-size:9.5px;font-weight:600;text-transform:none;line-height:1;margin-top:2px;color:var(--muted)}
+.k.tone{background:color-mix(in srgb,var(--coral) 16%,var(--key));border-color:color-mix(in srgb,var(--coral) 45%,var(--keyb))}
+.k.mark{background:color-mix(in srgb,var(--sky) 16%,var(--key));border-color:color-mix(in srgb,var(--sky) 45%,var(--keyb))}
+.k.hit{transform:translateY(2px);background:var(--teal);color:#fff;border-color:var(--teal)}
+.k.hit small{color:#e6fffb}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 18px 16px;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:color-mix(in srgb,var(--coral) 40%,transparent)}
+.legend span+span::before{background:color-mix(in srgb,var(--sky) 45%,transparent)}
+.note{font-size:13px;color:var(--muted);padding:0 18px 16px}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.feat{background:var(--soft);border-radius:22px;padding:24px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px}
+.feat p{color:var(--muted);margin-top:8px}
+.feat code{font-size:14px;background:var(--card);border-radius:6px;padding:1px 6px}
+
+/* before / after */
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.fx{border-radius:22px;padding:22px;border:1px solid var(--line)}
+.fx h3{font-size:15px;color:var(--muted);font-weight:600}
+.fx .out{font-size:28px;font-weight:700;margin-top:10px}
+.fx.bad .out s{color:var(--coral);text-decoration-thickness:3px}
+.fx.good{background:color-mix(in srgb,var(--teal) 10%,var(--bg));border-color:color-mix(in srgb,var(--teal) 40%,var(--line))}
+.fx.good .out{color:var(--teal-d)}
+.fx p{margin-top:8px;color:var(--muted);font-size:15px}
+
+/* panel shot */
+.shot{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center}
+.shot picture img{border-radius:18px;box-shadow:0 24px 50px -24px rgba(4,40,36,.45)}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:6px;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* install */
+.install{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.step{background:var(--soft);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.step .n{width:36px;height:36px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.step p{color:var(--muted);font-size:15px}
+.cmd{display:flex;align-items:stretch;background:#0f2422;color:#d7f7f2;border-radius:14px;overflow:hidden}
+.cmd pre{margin:0;padding:12px 14px;font-size:13.5px;flex:1;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd button{border:0;background:#1b3a37;color:#bff3ea;font:inherit;font-size:13px;font-weight:700;padding:0 14px;cursor:pointer;min-width:64px}
+.cmd button:hover{background:#245049}
+.cmd button.ok{background:var(--teal);color:#fff}
+.after{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--soft);border-radius:22px;padding:22px}
+.box h3{margin-bottom:8px}.box p,.box li{color:var(--muted);font-size:15px}
+.box ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+
+/* modes */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--muted);font-size:14px}
+td.num{font-weight:800;color:var(--teal-d);width:48px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-d);white-space:nowrap}
+.pill.warn{background:color-mix(in srgb,var(--coral) 16%,transparent);color:light-dark(#b2401f,#ffab93)}
+.tablebox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 8px;margin-top:28px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px;align-items:start}
+.rec{display:grid;gap:10px;margin-top:28px}
+.rec div{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border-radius:14px;padding:12px 16px;font-weight:500}
+.rec b{color:var(--teal-d);white-space:nowrap}
+
+/* safety */
+.safe{background:var(--hero);color:#fff}
+.safe .lead{color:#e3fbf7}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.sgrid div{background:rgba(255,255,255,.1);border-radius:20px;padding:20px}
+.sgrid h3{font-size:17px}.sgrid p{margin-top:6px;font-size:15px;opacity:.9}
+.safe a{color:#fff}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::after{content:"+";color:var(--teal-d);font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 16px;max-width:75ch}
+
+footer{background:#0c2321;color:#bcd8d4;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px}
+footer a{color:#e6fbf8}
+footer h3{color:#fff;font-size:16px;margin-bottom:10px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:20px;margin-bottom:10px}
+footer .brand svg{width:32px;height:32px}
+
+@media(max-width:900px){
+  .hero .wrap,.shot,.two{grid-template-columns:minmax(0,1fr)}
+  .grid,.steps,.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  nav .links a:not(.gh){display:none}
+}
+@media(max-width:600px){
+  .grid,.steps,.sgrid,.fix,.after{grid-template-columns:minmax(0,1fr)}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .k{font-size:13px;border-radius:8px}.k small{display:none}
+  .row{gap:4px}.kb{gap:4px;padding-inline:8px}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 256 256">
+    <clipPath id="lc"><rect width="256" height="256" rx="64"/></clipPath>
+    <g clip-path="url(#lc)"><rect width="256" height="256" fill="#14b8a6"/><circle cx="222" cy="40" r="62" fill="#38bdf8" opacity=".5"/><circle cx="28" cy="236" r="58" fill="#0d9488" opacity=".6"/></g>
+    <path d="M84 84v120M84 136q0-46 44-46t44 46v68" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 56l28-22 28 22" fill="none" stroke="#ff7a59" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="128" cy="228" r="13" fill="#ffc53d"/>
+  </symbol>
+</svg>
+
+<nav aria-label="Chính">
+  <div class="wrap">
+    <a class="brand" href="#"><svg aria-hidden="true"><use href="#logo"/></svg>Nobi</a>
+    <div class="links">
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#cai-dat">Cài đặt</a>
+      <a href="#che-do">Chế độ gõ</a>
+      <a href="#may-nao">Máy nào chạy được</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+      <a class="gh" href="https://github.com/nobisato/ibus-nobisato">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Gõ tiếng Việt trên Linux, không rơi chữ.</h1>
+      <p class="sub">Nobi là bộ gõ IBus dựa trên Bamboo. Gõ đúng trong Zed, web terminal và PowerPoint Online, có bảng điều khiển tiếng Việt gọn gàng và biểu tượng V/E trên khay.</p>
+      <div class="cta">
+        <a class="btn main" href="#cai-dat">Cài đặt</a>
+        <a class="btn ghost" href="https://github.com/nobisato/ibus-nobisato">Xem mã nguồn</a>
+      </div>
+      <div class="facts"><span>Miễn phí, GPLv3</span><span>Telex, VNI, VIQR</span><span>Ubuntu và Linux Mint</span></div>
+    </div>
+
+    <div class="device" id="thu">
+      <div class="bar"><i></i><i></i><i></i><b>Gõ thử Telex</b>
+        <button class="toggle" id="vt" type="button" aria-pressed="true"><em>V</em>Tiếng Việt</button>
+      </div>
+      <div class="pad-wrap">
+        <label for="pad" class="note" style="padding:0;display:block;margin-bottom:8px">Gõ vào ô dưới. Tắt bộ gõ của máy trước để chữ không bị bỏ dấu hai lần.</label>
+        <textarea id="pad" spellcheck="false" autocomplete="off" autocapitalize="off">Xin chào, mình là Nobi. </textarea>
+        <div class="raw"><span>Phím vừa gõ:</span><span class="keys" id="raw"></span><button class="clear" id="clr" type="button">Xoá</button></div>
+      </div>
+      <div class="kb" id="kb" aria-hidden="true"></div>
+      <div class="legend"><span>Dấu thanh: s sắc, f huyền, r hỏi, x ngã, j nặng, z bỏ dấu</span><span>Mũ, móc, gạch: aa, ee, oo, aw, ow, uw, dd</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="tinh-nang">
+  <div class="wrap">
+    <h2>Nobi làm được gì</h2>
+    <p class="lead">Lõi gõ là IBus Bamboo 0.8.5, bộ gõ quen thuộc trên Linux. Nobi sửa những chỗ hay gặp lỗi nhất khi gõ trong ứng dụng hiện đại.</p>
+    <div class="grid" id="feats"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Vì sao chữ không rơi nữa</h2>
+    <p class="lead">Bộ gõ cũ gửi cả cụm chữ một lần. Zed và web terminal bỏ mất phần sau của cụm. Nobi gửi từng ký tự một, giống như bạn bấm từng phím.</p>
+    <div class="fix">
+      <div class="fx bad"><h3>Bản cũ, trong Zed, gõ <code>tieengs</code></h3><div class="out">tiế<s>g</s></div><p>Mất chữ n sau khi bỏ dấu.</p></div>
+      <div class="fx good"><h3>Nobi, cùng chỗ đó</h3><div class="out">tiếng</div><p>Đủ chữ, đúng dấu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap shot">
+    <picture>
+      <source srcset="nobi-panel.png" media="(prefers-color-scheme: dark)">
+      <img src="nobi-panel-light.png" width="952" height="819" loading="lazy" alt="Bảng điều khiển Nobi, trang Chung: thẻ Đang gõ Tiếng Việt, kiểu gõ Telex, bảng mã Unicode, phím chuyển Super + Space">
+    </picture>
+    <div>
+      <h2>Bảng điều khiển tiếng Việt</h2>
+      <p class="lead">Mở từ menu ứng dụng hoặc từ biểu tượng V/E. Theo màu sáng, tối của máy.</p>
+      <ul class="ticks">
+        <li>Thẻ trạng thái cho biết đang gõ Việt hay Anh, bấm một lần để chuyển.</li>
+        <li>Sáu trang: Chung, Chính tả &amp; dấu, Gõ tắt, Ứng dụng, Phím tắt, Hệ thống.</li>
+        <li>Sửa bảng gõ tắt ngay trong cửa sổ, có tìm kiếm và gõ tắt mẫu.</li>
+        <li>Xem và đổi chế độ gõ đã đặt riêng cho từng ứng dụng, trang web.</li>
+        <li>Nhấn <kbd>Ctrl</kbd>+<kbd>S</kbd> để lưu, đóng khi chưa lưu sẽ được hỏi lại.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band install" id="cai-dat" style="background:var(--bg)">
+  <div class="wrap">
+    <h2>Cài trong ba bước</h2>
+    <p class="lead">Một lệnh <code>./install.sh</code> lo hết: cài gói còn thiếu, chạy test, build, cài vào <code>/usr</code>, khởi động lại IBus. Chạy bằng tài khoản thường, script tự hỏi mật khẩu khi cần.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Gỡ bản PPA nếu có</h3><p>Nobi không cài chung được với gói <code>ibus-bamboo</code> từ apt.</p>
+        <div class="cmd"><pre>sudo apt remove ibus-bamboo</pre><button type="button">Chép</button></div></div>
+      <div class="step"><div class="n">2</div><h3>Tải mã nguồn</h3><p>Cần <code>git</code>. Thư mục có thể đặt ở đâu tuỳ bạn.</p>
+        <div class="cmd"><pre>sudo apt install git
+git clone https://github.com/nobisato/ibus-nobisato.git ~/Dev/ibus-nobisato</pre><button type="button">Chép</button></div></div>
+      <div class="step"><div class="n">3</div><h3>Cài đặt</h3><p>Chạy trong terminal của phiên desktop, không thêm <code>sudo</code>.</p>
+        <div class="cmd"><pre>cd ~/Dev/ibus-nobisato && ./install.sh</pre><button type="button">Chép</button></div></div>
+    </div>
+    <div class="after">
+      <div class="box"><h3>Sau khi cài</h3><ul>
+        <li>Mở lại các ứng dụng đang chạy để chúng nhận bộ gõ mới.</li>
+        <li>Chuyển Việt / Anh bằng <kbd>Super</kbd>+<kbd>Space</kbd> trên GNOME, hoặc bấm biểu tượng V/E.</li>
+        <li>Linux Mint chưa dùng IBus: đăng xuất rồi đăng nhập lại một lần.</li>
+      </ul></div>
+      <div class="box"><h3>Cập nhật, quay lại, gỡ</h3><ul>
+        <li>Cập nhật: <code>git pull</code> rồi chạy lại <code>./install.sh</code>.</li>
+        <li>Mỗi lần cài, engine cũ được sao lưu và script in sẵn lệnh quay lại.</li>
+        <li>Gỡ: <code>./install.sh --uninstall</code>, cấu hình của bạn được giữ lại.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="che-do" style="background:var(--soft)">
+  <div class="wrap two">
+    <div>
+      <h2>Chế độ gõ</h2>
+      <p class="lead">Mỗi ứng dụng nhớ một chế độ riêng. Bấm vào ô nhập chữ, nhấn <kbd>Shift</kbd>+<kbd>~</kbd> rồi chọn số. Đừng nhầm chế độ gõ với kiểu gõ Telex hay VNI.</p>
+      <div class="tablebox"><table class="stack"><thead><tr><th>Số</th><th>Chế độ</th><th>Ghi chú</th></tr></thead><tbody id="modes"></tbody></table></div>
+    </div>
+    <div>
+      <h3 style="margin-top:8px">Nên chọn</h3>
+      <div class="rec" id="rec"></div>
+      <p class="note" style="padding:14px 0 0">Trang web nào cần chế độ khác trình duyệt, ví dụ PowerPoint Online, thì cài thêm extension Bamboo Tab Tag cho Edge hoặc Chrome. Hướng dẫn trong README.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="may-nao">
+  <div class="wrap">
+    <h2>Máy tôi có chạy được không?</h2>
+    <p class="lead">Máy thật là máy dùng hằng ngày. Docker là cài, mở bảng điều khiển và gõ thử tự động trên máy ảo sạch bằng <code>tests/distro/run.sh</code>.</p>
+    <div class="tablebox"><table class="stack"><thead><tr><th>Distro</th><th>Desktop</th><th>Đã thử</th><th>Biểu tượng V/E</th></tr></thead><tbody id="distros"></tbody></table></div>
+    <p class="note" style="padding:14px 0 0">Nên dùng phiên Xorg (X11): IBus chạy trên Wayland chưa tốt. Các distro dùng apt khác có thể chạy nhưng chưa được thử.</p>
+  </div>
+</section>
+
+<section class="band safe" id="an-toan">
+  <div class="wrap">
+    <h2>Mã nguồn đã được đọc lại</h2>
+    <p class="lead">Ngày 17/12/2026, toàn bộ phần khác với BambooEngine/ibus-bamboo v0.8.5 đã được đọc từng dòng trước khi đưa vào Nobi.</p>
+    <div class="sgrid" id="safe"></div>
+  </div>
+</section>
+
+<section class="band" id="hoi-dap">
+  <div class="wrap" style="max-width:900px">
+    <h2>Hỏi đáp</h2>
+    <div id="faq" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Nobi</div>
+      <p>Nobi, viết tắt của Nobisato. Lõi gõ của <a href="https://github.com/BambooEngine/ibus-bamboo">BambooEngine/ibus-bamboo</a>, phần gửi từng ký tự, chế độ theo trang web và bảng điều khiển GTK từ <a href="https://github.com/irisvn/ibus-bamboo">irisvn/ibus-bamboo</a>. Giấy phép GNU GPL v3.0.</p>
+    </div>
+    <div><h3>Dự án</h3><ul>
+      <li><a href="https://github.com/nobisato/ibus-nobisato">Mã nguồn</a></li>
+      <li><a href="https://github.com/nobisato/ibus-nobisato/commits/master">Thay đổi gần đây</a></li>
+      <li><a href="https://github.com/nobisato/ibus-nobisato/issues">Báo lỗi</a></li>
+    </ul></div>
+    <div><h3>Trên trang này</h3><ul>
+      <li><a href="#thu">Gõ thử</a></li>
+      <li><a href="#cai-dat">Cài đặt</a></li>
+      <li><a href="#an-toan">An toàn mã nguồn</a></li>
+    </ul></div>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const ic = (c, d) => `<div class="ico" style="background:color-mix(in srgb,${c} 18%,transparent);color:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></div>`;
+
+  const feats = [
+    ['var(--teal)', '<path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/>', 'Không rơi chữ trong Zed', 'Gõ <code>tieengs</code> ra đúng <code>tiếng</code>, không còn <code>tiếg</code> trên X11.'],
+    ['var(--sky)', '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12 15h5"/>', 'Đúng trong web terminal', 'Terminal trên Edge, Chrome (xterm.js) không còn mất chữ sau khi bỏ dấu.'],
+    ['var(--coral)', '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 13h8M8 16h5"/>', 'Chế độ riêng từng trang web', 'PowerPoint, Word, Excel Online một chế độ, các trang khác một chế độ. Cần extension tuỳ chọn.'],
+    ['var(--sun)', '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>', 'Bảng điều khiển mới', 'Tiếng Việt, theo theme sáng tối, chuyển trang mượt, lưu bằng <code>Ctrl+S</code>.'],
+    ['var(--teal)', '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 8l4 8 4-8"/>', 'Biểu tượng V/E trên khay', 'Nhìn là biết đang gõ Việt hay Anh. Bấm để chuyển, chuột phải mở menu.'],
+    ['var(--sky)', '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>', 'Cài một lệnh, có đường lui', '<code>./install.sh</code> tự sao lưu engine cũ và in lệnh quay lại.']
+  ];
+  $('feats').innerHTML = feats.map(f => `<div class="feat">${ic(f[0], f[1])}<h3>${f[2]}</h3><p>${f[3]}</p></div>`).join('');
+
+  const modes = [
+    [1, 'Pre-edit', 'Có gạch chân khi đang gõ, ổn định nhất'],
+    [2, 'Surrounding Text', 'Không gạch chân, cần ứng dụng hỗ trợ'],
+    [3, 'ForwardKeyEvent I', 'Không gạch chân, hợp với hầu hết ứng dụng'],
+    [4, 'ForwardKeyEvent II', 'Không gạch chân, sửa từ bằng Shift+Left'],
+    [5, 'Forward as commit', 'Không dùng cho Edge, Chrome', 1],
+    [6, 'XTestFakeKeyEvent', 'Giả lập phím ở mức X11'],
+    [7, 'Loại trừ', 'Không gõ tiếng Việt trong ứng dụng này']
+  ];
+  $('modes').innerHTML = modes.map(m => `<tr><td class="num">${m[0]}</td><td><b>${m[1]}</b></td><td>${m[3] ? '<span class="pill warn">' + m[2] + '</span>' : m[2]}</td></tr>`).join('');
+
+  const rec = [['Zed', '3'], ['Edge, Chrome, cả web terminal', '3'], ['PowerPoint, Word, Excel trên web', '1'], ['VS Code, JetBrains, terminal', '3'], ['Ứng dụng khác', '3, lỗi thì thử 1']];
+  $('rec').innerHTML = rec.map(r => `<div><span>${r[0]}</span><b>Chế độ ${r[1]}</b></div>`).join('');
+
+  const distros = [
+    ['Linux Mint 22.3', 'Cinnamon', '<span class="pill">Máy thật</span>', 'XApp: nhấp trái chuyển, nhấp phải mở menu'],
+    ['Linux Mint 22.1', 'Cinnamon', '<span class="pill">Docker</span>', 'XApp'],
+    ['Ubuntu 24.04', 'GNOME, X11', '<span class="pill">Máy thật</span> <span class="pill">Docker</span>', 'AppIndicator: bấm để mở menu'],
+    ['Ubuntu 22.04', 'GNOME, X11', '<span class="pill">Máy thật</span> <span class="pill">Docker</span>', 'AppIndicator'],
+    ['Ubuntu 26.04', 'GNOME', '<span class="pill">Docker</span>', 'AppIndicator']
+  ];
+  $('distros').innerHTML = distros.map(d => `<tr><td><b>${d[0]}</b></td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('');
+
+  const safe = [
+    ['Không gửi dữ liệu đi', 'Engine, bảng điều khiển, khay và extension không có mã kết nối mạng.'],
+    ['Thư viện giữ nguyên', 'go.mod, go.sum, vendor và Makefile giống hệt bản gốc, không có tệp nhị phân lạ.'],
+    ['Chỉ đọc tiêu đề trình duyệt', 'Engine đọc tiêu đề cửa sổ Edge, Chrome để biết đang ở trang nào, không lưu, không gửi.'],
+    ['Extension chỉ gắn tag ẩn', 'Chèn ký tự vô hình vào tiêu đề tab. Native host chỉ đọc tệp cấu hình.'],
+    ['install.sh làm đúng như mô tả', 'Dùng sudo để cài gói apt và chép tệp vào /usr. Không tải mã nào ngoài apt-get.'],
+    ['Có test đi kèm', 'go test, test bảng điều khiển và test cài đặt trên Docker đều có trong repo.']
+  ];
+  $('safe').innerHTML = safe.map(s => `<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+  const faq = [
+    ['Nobi khác gì ibus-bamboo trên PPA?', 'Cùng lõi gõ Bamboo 0.8.5. Nobi gửi chữ từng ký tự một nên không rơi chữ trong Zed và web terminal, có chế độ riêng cho từng trang web, bảng điều khiển mới và biểu tượng V/E. Hai bản không cài chung được: gỡ gói ibus-bamboo trước khi cài Nobi.'],
+    ['Có dùng được trên Wayland không?', 'IBus chạy trên Wayland chưa tốt, nên Nobi khuyên dùng phiên Xorg (X11). Trên màn hình đăng nhập, bấm biểu tượng bánh răng và chọn "Ubuntu on Xorg".'],
+    ['Gõ ký tự ~ thế nào?', 'Shift+~ là phím mở menu chế độ gõ. Muốn gõ ký tự ~, nhấn Shift+~ hai lần. Có thể đổi phím này ở trang Phím tắt trong bảng điều khiển.'],
+    ['Cấu hình lưu ở đâu?', 'Trong ~/.config/ibus-bamboo, gồm tệp cấu hình JSON và bảng gõ tắt. Gỡ Nobi không xoá thư mục này.'],
+    ['Trên GNOME, khởi động lại IBus thế nào?', 'Dùng systemctl --user restart org.freedesktop.IBus.session.GNOME.service. Đừng dùng ibus restart: trên Ubuntu 22.04 lệnh đó tắt IBus mà không bật lại. install.sh tự chọn đúng cách.'],
+    ['Vì sao trong danh sách bộ gõ vẫn có chữ Bamboo?', 'Tên hiển thị là Nobi, nhưng mã engine bên trong vẫn là Bamboo để cấu hình và phím tắt đang có tiếp tục dùng được.']
+  ];
+  $('faq').innerHTML = faq.map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+  for (const b of document.querySelectorAll('.cmd button')) {
+    b.addEventListener('click', async () => {
+      const text = b.previousElementSibling.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Đã chép'; b.classList.add('ok'); }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Đã chọn'; }
+      setTimeout(() => { b.textContent = 'Chép'; b.classList.remove('ok'); }, 1600);
+    });
+  }
+
+  /* ---------- Telex, old-style tone placement (hòa, thúy) ---------- */
+  const T = { a: 'aáàảãạ', 'ă': 'ăắằẳẵặ', 'â': 'âấầẩẫậ', e: 'eéèẻẽẹ', 'ê': 'êếềểễệ', i: 'iíìỉĩị', o: 'oóòỏõọ', 'ô': 'ôốồổỗộ', 'ơ': 'ơớờởỡợ', u: 'uúùủũụ', 'ư': 'ưứừửữự', y: 'yýỳỷỹỵ' };
+  const VOW = Object.keys(T).join('');
+  const TONES = { s: 1, f: 2, r: 3, x: 4, j: 5 };
+  const HAT = { a: 'â', e: 'ê', o: 'ô' };
+  const HOOK = { a: 'ă', o: 'ơ', u: 'ư' };
+
+  const split = w => {
+    let tone = 0;
+    const L = [...w].map(ch => {
+      const lo = ch.toLowerCase(), up = ch !== lo;
+      for (const b in T) { const t = T[b].indexOf(lo); if (t >= 0) { if (t) tone = t; return { c: b, up }; } }
+      return { c: lo, up };
+    });
+    return { L, tone };
+  };
+  const run = L => {
+    const v = L.map((x, i) => VOW.includes(x.c) ? i : -1).filter(i => i >= 0)
+      .filter(i => !(i === 1 && L[0].c === 'q' && L[1].c === 'u'))
+      .filter(i => !(i === 1 && L[0].c === 'g' && L[1].c === 'i' && L.slice(2).some(x => VOW.includes(x.c))));
+    const r = [];
+    for (const i of v) { if (!r.length || i === r[r.length - 1] + 1) r.push(i); else break; }
+    return r;
+  };
+  const place = L => {
+    const r = run(L);
+    if (!r.length) return -1;
+    const o = r.find(i => L[i].c === 'ơ');
+    if (o !== undefined) return o;
+    const m = r.find(i => 'ăâêôư'.includes(L[i].c));
+    if (m !== undefined) return m;
+    if (r.length === 1) return r[0];
+    if (r[r.length - 1] < L.length - 1) return r[r.length - 1];
+    return r.length === 3 ? r[1] : r[0];
+  };
+  const join = (L, tone) => {
+    const p = tone ? place(L) : -1;
+    return L.map((x, i) => { const ch = i === p ? T[x.c][tone] : x.c; return x.up ? ch.toUpperCase() : ch; }).join('');
+  };
+  const telex = (w, key) => {
+    const k = key.toLowerCase(), up = key !== k;
+    let { L, tone } = split(w);
+    const lit = () => L.push({ c: k, up });
+    const r = run(L);
+    if (k in TONES && r.length) { if (tone === TONES[k]) { tone = 0; lit(); } else tone = TONES[k]; }
+    else if (k === 'z' && tone) tone = 0;
+    else if (k in HAT && r.length) {
+      const i = [...r].reverse().find(j => L[j].c === k || L[j].c === HAT[k]);
+      if (i === undefined) lit(); else if (L[i].c === k) L[i].c = HAT[k]; else { L[i].c = k; lit(); }
+    } else if (k === 'w') {
+      const uo = r.find(j => L[j + 1] && (L[j].c === 'u' && L[j + 1].c === 'o'));
+      const uo2 = r.find(j => L[j + 1] && (L[j].c === 'ư' && L[j + 1].c === 'ơ'));
+      if (uo !== undefined) { L[uo].c = 'ư'; L[uo + 1].c = 'ơ'; }
+      else if (uo2 !== undefined) { L[uo2].c = 'u'; L[uo2 + 1].c = 'o'; lit(); }
+      else {
+        const i = [...r].reverse().find(j => 'aouăơư'.includes(L[j].c));
+        if (i === undefined) { if (r.length) lit(); else L.push({ c: 'ư', up }); }
+        else if ('aou'.includes(L[i].c)) L[i].c = HOOK[L[i].c];
+        else { L[i].c = { 'ă': 'a', 'ơ': 'o', 'ư': 'u' }[L[i].c]; lit(); }
+      }
+    } else if (k === 'd' && L[0] && (L[0].c === 'd' || L[0].c === 'đ')) {
+      if (L[0].c === 'd') L[0].c = 'đ'; else { L[0].c = 'd'; lit(); }
+    } else lit();
+    return join(L, tone);
+  };
+
+  /* keyboard picture */
+  const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+  const hint = { s: 'sắc', f: 'huyền', r: 'hỏi', x: 'ngã', j: 'nặng', z: 'bỏ dấu', a: 'â ă', e: 'ê', o: 'ô ơ', w: 'ư ơ ă', d: 'đ' };
+  $('kb').innerHTML = rows.map(r => `<div class="row">${[...r].map(c => `<div class="k${c in TONES || c === 'z' ? ' tone' : c in hint ? ' mark' : ''}" data-k="${c}">${c}${hint[c] ? '<small>' + hint[c] + '</small>' : ''}</div>`).join('')}</div>`).join('');
+  const flash = c => {
+    const el = document.querySelector(`.k[data-k="${c}"]`);
+    if (!el) return;
+    el.classList.add('hit');
+    setTimeout(() => el.classList.remove('hit'), 160);
+  };
+
+  const pad = $('pad'), raw = $('raw'), vt = $('vt');
+  let vi = true, keys = [];
+  const showKeys = () => {
+    raw.replaceChildren(...keys.slice(-16).map(k => { const e = document.createElement('kbd'); e.textContent = k === ' ' ? '␣' : k; return e; }));
+  };
+  /* types one key at the caret, adding Vietnamese marks to the word before it */
+  const type = (key, at = pad.value.length, end = at) => {
+    flash(key.toLowerCase());
+    keys.push(key); showKeys();
+    let head = pad.value.slice(0, at);
+    const tail = pad.value.slice(end);
+    if (vi && /^[a-z]$/i.test(key)) {
+      const m = head.match(/[\p{L}]*$/u)[0];
+      head = head.slice(0, head.length - m.length) + telex(m, key);
+    } else head += key;
+    pad.value = head + tail;
+    return head.length;
+  };
+
+  pad.addEventListener('beforeinput', e => {
+    if (e.inputType !== 'insertText' || !e.data || e.data.length !== 1) return;
+    e.preventDefault();
+    const c = type(e.data, pad.selectionStart, pad.selectionEnd);
+    pad.setSelectionRange(c, c);
+  });
+  $('clr').addEventListener('click', () => { pad.value = ''; keys = []; showKeys(); pad.focus(); });
+  vt.addEventListener('click', () => {
+    vi = !vi;
+    vt.classList.toggle('off', !vi);
+    vt.setAttribute('aria-pressed', vi);
+    vt.innerHTML = vi ? '<em>V</em>Tiếng Việt' : '<em>E</em>Tiếng Anh';
+  });
+
+  /* a short typing demo so the box opens mid-use */
+  const demo = 'Tieengs Vieetj ddepj quas! ';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) { for (const c of demo) type(c); }
+  else {
+    let i = 0;
+    const tick = () => {
+      if (document.activeElement === pad) return;
+      if (i < demo.length) { type(demo[i++]); setTimeout(tick, demo[i - 1] === ' ' ? 260 : 120); }
+    };
+    setTimeout(tick, 700);
+  }
+}
+</script>
+</body>
+</html>
