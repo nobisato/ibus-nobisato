@@ -262,6 +262,9 @@ class Panel(Gtk.Window):
         header.get_style_context().add_class('titlebar-flat')
         header.set_title('Bảng điều khiển')
         self.badge = self.label('', 'badge')
+        # a pill, not a full-height block: centre it inside the title bar
+        self.badge.set_valign(Gtk.Align.CENTER)
+        self.badge.set_margin_end(6)
         header.pack_end(self.badge)
         self.set_titlebar(header)
 
