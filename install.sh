@@ -186,6 +186,7 @@ Comment=Bảng điều khiển bộ gõ Nobi
 Keywords=Nobi;Bamboo;UniKey;Telex;VNI;IBus;Vietnamese;
 Exec=$BIN/bamboo-panel
 Icon=$SHARE/icons/nobi.svg
+StartupWMClass=bamboo-panel
 Terminal=false
 Categories=Settings;
 DESKTOP

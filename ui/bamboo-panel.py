@@ -13,6 +13,11 @@ gi.require_version('Gtk', '3.0')
 gi.require_version('IBus', '1.0')
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, IBus, Pango
 
+# Window class "bamboo-panel" matches StartupWMClass in the menu entry, so the
+# dock shows the panel as "Nobi" with its logo, even when run from the source tree.
+GLib.set_prgname('bamboo-panel')
+GLib.set_application_name('Nobi')
+
 HOME = Path.home()
 ENGINE = Path('/usr/lib/ibus-bamboo/ibus-engine-bamboo')
 TRAY = shutil.which('bamboo-tray') or '/usr/bin/bamboo-tray'
