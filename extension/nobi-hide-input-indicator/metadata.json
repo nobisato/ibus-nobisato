@@ -1,0 +1,6 @@
+{
+  "uuid": "nobi-hide-input-indicator@nobisato",
+  "name": "Nobi – Ẩn chỉ báo bàn phím của GNOME",
+  "description": "Ẩn chỉ báo nguồn nhập liệu (en/vi) của GNOME vì biểu tượng V/E của Nobi đã hiển thị trạng thái này.",
+  "shell-version": ["45", "46", "47", "48", "49"]
+}

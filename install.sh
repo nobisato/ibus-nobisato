@@ -20,6 +20,9 @@ AUTOSTART=/etc/xdg/autostart
 TARGET=$LIB/ibus-engine-bamboo
 OUT=build/ibus-engine-bamboo
 GNOME_IBUS=org.freedesktop.IBus.session.GNOME.service
+# Hides GNOME's own "en/vi" indicator, which shows the same state as the V/E tray icon.
+EXT_UUID=nobi-hide-input-indicator@nobisato
+EXT_DIR=$PREFIX/share/gnome-shell/extensions/$EXT_UUID
 DEPS=(ibus ibus-gtk3 git make gcc libx11-dev libxtst-dev libgtk-3-dev
       python3-gi gir1.2-gtk-3.0 gir1.2-ibus-1.0)
 # Tray backends: XApp (Cinnamon, MATE, Xfce), AppIndicator (GNOME).
@@ -133,7 +136,7 @@ cur, item, first = sys.argv[1], ast.literal_eval(sys.argv[2]), ast.literal_eval(
 items = ast.literal_eval(cur.split(' ', 1)[1] if cur.startswith('@') else cur)
 if item in items:
     sys.exit(0)
-items = (items or [first]) + [item]
+items = list(dict.fromkeys((items or [first]) + [item]))
 print(repr(items))
 EOF
 )
@@ -177,6 +180,9 @@ install_files() {
     sudo install -m755 ui/bamboo-panel.py "$BIN/bamboo-panel"
     sudo install -m755 ui/bamboo-tray.py "$BIN/bamboo-tray"
     sudo install -m755 scripts/bamboo-login "$BIN/bamboo-login"
+    sudo install -d "$EXT_DIR"
+    sudo install -m644 extension/nobi-hide-input-indicator/metadata.json \
+                       extension/nobi-hide-input-indicator/extension.js "$EXT_DIR/"
     sed "s|<setup>[^<]*</setup>|<setup>$BIN/bamboo-panel</setup>|" data/bamboo.xml | write_root "$COMPONENT"
     write_root "$APP" <<DESKTOP
 [Desktop Entry]
@@ -211,6 +217,13 @@ Terminal=false
 DESKTOP
 }
 
+enable_gnome_extension() {
+    is_gnome || return 0
+    add_to_list org.gnome.shell enabled-extensions "'$EXT_UUID'" "'$EXT_UUID'"
+    gnome-extensions enable "$EXT_UUID" 2>/dev/null ||
+        NEED_RELOGIN_EXT=1  # GNOME only finds new extensions at login
+}
+
 start_tray() {
     [[ -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] || return 0
     pgrep -u "$(id -u)" -f "python3 .*bin/bamboo-tray" >/dev/null && pkill -u "$(id -u)" -f "python3 .*bin/bamboo-tray"
@@ -230,9 +243,10 @@ uninstall() {
             sudo mv "$TARGET" "$(new_backup_path)"
         fi
     fi
+    gnome-extensions disable "$EXT_UUID" 2>/dev/null || true
     sudo rm -rf "$SHARE" "$COMPONENT" "$APP" \
                 "$BIN/bamboo-panel" "$BIN/bamboo-tray" "$BIN/bamboo-login" \
-                "$AUTOSTART/bamboo-tray.desktop" "$AUTOSTART/bamboo-login.desktop"
+                "$AUTOSTART/bamboo-tray.desktop" "$AUTOSTART/bamboo-login.desktop" "$EXT_DIR"
     rm -f "$HOME/.config/autostart/bamboo-tray.desktop" "$HOME/.config/autostart/bamboo-login.desktop"
     remove_old_user_install
     restart_ibus
@@ -267,11 +281,13 @@ if ! ibus_running && ! is_gnome && command -v im-config >/dev/null; then
 fi
 restart_ibus
 enable_bamboo
+enable_gnome_extension
 start_tray
 
 echo
 say "Xong. Mở 'Nobi – Bộ gõ tiếng Việt' trong menu ứng dụng để chỉnh thiết lập."
 [[ -z ${NEED_RELOGIN:-} ]] || say "Hãy đăng xuất rồi đăng nhập lại để IBus khởi động."
+[[ -z ${NEED_RELOGIN_EXT:-} ]] || say "Đăng xuất rồi đăng nhập lại để ẩn chỉ báo 'en' của GNOME."
 say "Mở lại các ứng dụng đang chạy (Zed, trình duyệt...) để chúng kết nối lại với IBus."
 if [[ -n $BACKUP ]]; then
     say "Quay lại bản cũ: sudo install -m755 $BACKUP $TARGET && $RESTART"
