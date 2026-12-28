@@ -53,7 +53,14 @@ func DefaultCfg() Config {
 		IBflags:                IBstdFlags,
 		Shortcuts:              [10]uint32{1, 126, 0, 0, 0, 0, 0, 0, 5, 117},
 		DefaultInputMode:       PreeditIM,
-		InputModeMapping:       map[string]int{},
+		// GTK4 apps drop forwarded keys (BackSpace, Ctrl+A...), so the
+		// ForwardKeyEvent modes break there. A saved config is unmarshalled
+		// over this map, so these also reach existing users who have not
+		// picked a mode for these apps.
+		InputModeMapping: map[string]int{
+			"gnome-text-editor:gnome-text-editor":   PreeditIM,
+			"org.gnome.Nautilus:org.gnome.Nautilus": PreeditIM,
+		},
 	}
 }
 
