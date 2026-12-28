@@ -191,14 +191,23 @@ func (e *IBusBambooEngine) resetPreedit() {
 	e.preeditor.Reset()
 }
 
+// clearPreedit empties the pre-edit before hiding it. A hidden pre-edit keeps
+// its text, and in PREEDIT_COMMIT mode IBus commits that text again when the
+// app resets the input context (GTK4 does so after a native BackSpace):
+// "việt " + BackSpace gave "việtviệt".
+func (e *IBusBambooEngine) clearPreedit() {
+	e.UpdatePreeditTextWithMode(ibus.NewText(""), 0, false, ibus.IBUS_ENGINE_PREEDIT_CLEAR)
+	e.HidePreeditText()
+}
+
 func (e *IBusBambooEngine) commitPreeditAndResetForWBS(s string, isWBS bool) {
 	if e.config.IBflags&config.IBworkaroundForFBMessenger != 0 || isWBS {
 		// Fix missing the first word while typing in FB Messager as FB prefers
 		// committing text before hiding preedit
 		e.commitText(s)
-		e.HidePreeditText()
+		e.clearPreedit()
 	} else {
-		e.HidePreeditText()
+		e.clearPreedit()
 		e.commitText(s)
 	}
 	e.HideAuxiliaryText()
@@ -207,7 +216,7 @@ func (e *IBusBambooEngine) commitPreeditAndResetForWBS(s string, isWBS bool) {
 }
 
 func (e *IBusBambooEngine) commitPreeditAndReset(s string) {
-	e.HidePreeditText()
+	e.clearPreedit()
 	e.HideAuxiliaryText()
 	e.HideLookupTable()
 	e.commitText(s)
